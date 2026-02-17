@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<!-- Summary Cards -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Total Income</h6>
+                <h3 class="text-success">₹ {{ income }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Total Expense</h6>
+                <h3 class="text-danger">₹ {{ expense }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Balance</h6>
+                <h3 class="text-primary">₹ {{ income - expense }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Add Transaction Card -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <h5 class="mb-3">Add Transaction</h5>
+
+        <form method="POST">
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <input type="number" step="0.01"
+                           class="form-control"
+                           name="amount"
+                           placeholder="Amount"
+                           required>
+                </div>
+
+                <div class="col-md-3">
+                    <select class="form-select" name="type">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <input type="text"
+                           class="form-control"
+                           name="category"
+                           placeholder="Category"
+                           required>
+                </div>
+
+                <div class="col-md-3">
+                    <button class="btn btn-primary w-100">
+                        Add
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Transactions Table -->
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <h5 class="mb-3">Recent Transactions</h5>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Amount</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for t in transactions %}
+                    <tr>
+                        <td>₹ {{ t.amount }}</td>
+
+                        <td>
+                            {% if t.type == 'income' %}
+                                <span class="badge bg-success">Income</span>
+                            {% else %}
+                                <span class="badge bg-danger">Expense</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ t.category }}</td>
+                        <td>{{ t.date.strftime('%d-%m-%Y') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
